@@ -7,12 +7,19 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
   publish:
-    name: Publish to GitHub Packages
+    name: Publish to npm
     runs-on: ubuntu-latest
+    # npm's trusted publisher for this package names this repository, this
+    # workflow file and this environment. A publish from anywhere else is refused.
+    environment: npm
+    permissions:
+      contents: read
+      # Lets npm swap a GitHub OIDC token for a short-lived publish token.
+      # No npm token is stored in this repository.
+      id-token: write
 
     steps:
       - name: Check out repository
@@ -26,8 +33,9 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
+          # Trusted publishing needs npm 11.5.1 or newer. Node 24 ships with it.
           node-version: 24
-          registry-url: https://npm.pkg.github.com
+          registry-url: https://registry.npmjs.org
           cache: yarn
 
       - name: Install dependencies
@@ -42,7 +50,7 @@ jobs:
       - name: Run tests
         run: yarn test
 
+      # npm attaches a provenance statement to the release, signed with this
+      # run's identity. npmjs.com then shows which commit and workflow built it.
       - name: Publish package
         run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

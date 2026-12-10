@@ -4,7 +4,7 @@
   "version": "0.2.0",
   "author": "Skills Network <mroudnitski@ibm.com>",
   "bin": {
-    "olx-cli": "./bin/run"
+    "olx-cli": "bin/run"
   },
   "type": "commonjs",
   "bugs": "https://github.com/ibm-skills-network/olx-cli/issues",
@@ -58,9 +58,14 @@
       "@oclif/plugin-help"
     ]
   },
-  "repository": "ibm-skills-network/olx-cli",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ibm-skills-network/olx-cli.git"
+  },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "@ibm-skills-network:registry": "https://registry.npmjs.org/"
   },
   "scripts": {
     "build": "oclif manifest && rm -f oclif.manifest.json",
