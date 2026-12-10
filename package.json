@@ -1,7 +1,7 @@
 {
   "name": "@ibm-skills-network/olx-cli",
   "description": "A command line tool for Open Learning XML",
-  "version": "0.1.19",
+  "version": "0.2.0",
   "author": "Skills Network <mroudnitski@ibm.com>",
   "bin": {
     "olx-cli": "./bin/run"
@@ -18,7 +18,7 @@
     "glob": "^14.0.2",
     "got": "^11.8.3",
     "mime-types": "^2.1.31",
-    "tar": "^8.0.2"
+    "tar": "^8.1.6"
   },
   "devDependencies": {
     "@types/node": "^20",
@@ -37,7 +37,7 @@
     "**/parse5-parser-stream/parse5": "^8.1.1"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.0.0"
   },
   "files": [
     "/bin",

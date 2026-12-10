@@ -63,9 +63,7 @@ function makeCourseArchive() {
   );
 
   const archivePath = path.join(tmpDir, "course.tar.gz");
-  tar.create({ cwd: tmpDir, file: archivePath, gzip: true, sync: true }, [
-    "course",
-  ]);
+  tar.createSync({ cwd: tmpDir, file: archivePath, gzip: true }, ["course"]);
 
   return {
     archivePath,

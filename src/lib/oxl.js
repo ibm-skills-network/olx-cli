@@ -24,10 +24,9 @@ class OXL {
     );
     this.extracedContentRoot = path.join(this.cwd, "course");
     fs.mkdirSync(this.cwd, { recursive: true });
-    tar.extract({
+    tar.extractSync({
       file: this.path,
       cwd: this.cwd,
-      sync: true,
     });
     this._parseCourseInfo();
   }
@@ -498,12 +497,11 @@ class OXL {
     if (dest) {
       fs.mkdirSync(path.dirname(dest), { recursive: true });
     }
-    tar.create(
+    tar.createSync(
       {
         gzip: true,
         file: dest || this.path,
         cwd: this.cwd,
-        sync: true,
       },
       ["course"]
     );
