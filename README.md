@@ -23,7 +23,7 @@ $ npm install -g @ibm-skills-network/olx-cli
 $ olx-cli COMMAND
 running command...
 $ olx-cli (--version)
-@ibm-skills-network/olx-cli/0.2.0 darwin-arm64 node-v24.21.0
+@ibm-skills-network/olx-cli/0.2.1 darwin-arm64 node-v24.21.0
 $ olx-cli --help [COMMAND]
 USAGE
   $ olx-cli COMMAND
@@ -78,7 +78,7 @@ EXAMPLES
   $ oxl-cli list-labs archive.gz
 ```
 
-_See code: [src/commands/list-labs.ts](https://github.com/ibm-skills-network/olx-cli/blob/v0.2.0/src/commands/list-labs.ts)_
+_See code: [src/commands/list-labs.ts](https://github.com/ibm-skills-network/olx-cli/blob/v0.2.1/src/commands/list-labs.ts)_
 
 ## `olx-cli set-course COURSEARCHIVEPATH`
 
@@ -125,6 +125,6 @@ EXAMPLES
   $ olx-cli set-course archive.gz --graderMinCount="value=1,grader=0"
 ```
 
-_See code: [src/commands/set-course.ts](https://github.com/ibm-skills-network/olx-cli/blob/v0.2.0/src/commands/set-course.ts)_
+_See code: [src/commands/set-course.ts](https://github.com/ibm-skills-network/olx-cli/blob/v0.2.1/src/commands/set-course.ts)_
 
 <!-- commandsstop -->
