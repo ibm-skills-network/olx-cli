@@ -181,3 +181,63 @@ test("set-course help documents common course update flags", () => {
   assert.match(output, /--minPassingGrade=minPassingGrade/);
   assert.match(output, /--policyXml=policyXml/);
 });
+
+function displayBehaviorAfterCertificateFlag(policy, flag) {
+  const fixture = makeCourseArchive({ policy });
+  const outPath = path.join(fixture.tmpDir, "updated-certificate.tar.gz");
+
+  try {
+    runSetCourse([fixture.archivePath, "--out", outPath, flag]);
+
+    let behavior;
+    withOxl(outPath, (updatedCourse) => {
+      behavior = {
+        json: updatedCourse._readPolicyJson()["course/test-run"]
+          .certificates_display_behavior,
+        xml: updatedCourse._readPolicyXml().elements[0].attributes
+          .certificates_display_behavior,
+      };
+    });
+    return behavior;
+  } finally {
+    fixture.cleanup();
+  }
+}
+
+test("set-course --certificate shows certificates on passing when the course has no display setting", () => {
+  assert.deepStrictEqual(
+    displayBehaviorAfterCertificateFlag({}, "--certificate"),
+    {
+      json: "early_no_info",
+      xml: "early_no_info",
+    }
+  );
+});
+
+test("set-course writes the legacy early_with_info display setting as early_no_info", () => {
+  for (const flag of ["--certificate", "--no-certificate"]) {
+    assert.deepStrictEqual(
+      displayBehaviorAfterCertificateFlag(
+        { certificates_display_behavior: "early_with_info" },
+        flag
+      ),
+      { json: "early_no_info", xml: "early_no_info" },
+      flag
+    );
+  }
+});
+
+test("set-course keeps the end and end_with_date display settings", () => {
+  // The author chose these in Studio. olx-cli cannot tell whether a course meant to hold
+  // certificates until its end date, so it leaves them alone.
+  for (const value of ["end", "end_with_date"]) {
+    assert.deepStrictEqual(
+      displayBehaviorAfterCertificateFlag(
+        { certificates_display_behavior: value },
+        "--certificate"
+      ),
+      { json: value, xml: value },
+      value
+    );
+  }
+});
