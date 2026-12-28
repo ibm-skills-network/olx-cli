@@ -9,6 +9,22 @@ const cheerio = require("cheerio");
 
 const CWD = "/tmp/oxl";
 
+// When the LMS shows a learner the certificate of an instructor-paced course. Open edX
+// Verawood knows three values: early_no_info (Studio: "Immediately upon passing"), end and
+// end_with_date. Older releases also had early_with_info, which showed the certificate as
+// soon as the learner passed. Verawood still imports that value, but its LMS reads it as
+// end: an instructor-paced course carrying it shows the certificate only after the course
+// end date, and never if the course has none. A course with no value, or with
+// early_with_info, is written as early_no_info: the old behaviour under its current name.
+const CERTIFICATES_SHOWN_ON_PASSING = "early_no_info";
+
+function certificatesDisplayBehavior(current) {
+  if (!current || current === "early_with_info") {
+    return CERTIFICATES_SHOWN_ON_PASSING;
+  }
+  return current;
+}
+
 class OXL {
   /**
    *
@@ -333,8 +349,9 @@ class OXL {
       }));
     }
 
-    coursePolicy.certificates_display_behavior =
-      coursePolicy.certificates_display_behavior || "early_with_info";
+    coursePolicy.certificates_display_behavior = certificatesDisplayBehavior(
+      coursePolicy.certificates_display_behavior
+    );
     coursePolicy.cert_html_view_enabled = status;
 
     const xmlCourse = policyXml?.elements?.[0];
@@ -342,9 +359,9 @@ class OXL {
       const attrs = xmlCourse.attributes;
       attrs.cert_html_view_enabled = `${status}`;
 
-      if (!attrs.certificates_display_behavior) {
-        attrs.certificates_display_behavior = "early_with_info";
-      }
+      attrs.certificates_display_behavior = certificatesDisplayBehavior(
+        attrs.certificates_display_behavior
+      );
 
       let xmlCerts = [];
       try {

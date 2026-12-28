@@ -4,7 +4,9 @@ const path = require("path");
 
 const tar = require("tar");
 
-function makeCourseArchive() {
+// policy: extra course settings, written to both policy.json and the course XML the way
+// Studio exports them. Plain string values only: they go into XML attributes unescaped.
+function makeCourseArchive({ policy = {} } = {}) {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "olx-cli-test-"));
   const courseRoot = path.join(tmpDir, "course");
   const run = "test-run";
@@ -21,7 +23,11 @@ function makeCourseArchive() {
   );
   fs.writeFileSync(
     path.join(courseRoot, "course", `${run}.xml`),
-    `<course display_name="Original Course" start="2026-01-01T00:00:00Z" advanced_modules="[]" />`
+    `<course display_name="Original Course" start="2026-01-01T00:00:00Z" advanced_modules="[]"${Object.entries(
+      policy
+    )
+      .map(([k, v]) => ` ${k}="${v}"`)
+      .join("")} />`
   );
   fs.writeFileSync(
     path.join(courseRoot, "policies", run, "policy.json"),
@@ -31,6 +37,7 @@ function makeCourseArchive() {
           advanced_modules: [],
           display_name: "Original Course",
           start: "2026-01-01T00:00:00Z",
+          ...policy,
         },
       },
       null,
