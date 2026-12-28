@@ -12,10 +12,10 @@ const CWD = "/tmp/oxl";
 // When the LMS shows a learner the certificate of an instructor-paced course. Open edX
 // Verawood knows three values: early_no_info (Studio: "Immediately upon passing"), end and
 // end_with_date. Older releases also had early_with_info, which showed the certificate as
-// soon as the learner passed. Verawood still imports that value, but its LMS matches it to
-// none of the three, so an instructor-paced course carrying it never shows a certificate.
-// A course with no value, or with early_with_info, is written as early_no_info: the same
-// behaviour under its current name.
+// soon as the learner passed. Verawood still imports that value, but its LMS reads it as
+// end: an instructor-paced course carrying it shows the certificate only after the course
+// end date, and never if the course has none. A course with no value, or with
+// early_with_info, is written as early_no_info: the old behaviour under its current name.
 const CERTIFICATES_SHOWN_ON_PASSING = "early_no_info";
 
 function certificatesDisplayBehavior(current) {

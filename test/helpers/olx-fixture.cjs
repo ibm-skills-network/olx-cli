@@ -5,7 +5,7 @@ const path = require("path");
 const tar = require("tar");
 
 // policy: extra course settings, written to both policy.json and the course XML the way
-// Studio exports them.
+// Studio exports them. Plain string values only: they go into XML attributes unescaped.
 function makeCourseArchive({ policy = {} } = {}) {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "olx-cli-test-"));
   const courseRoot = path.join(tmpDir, "course");
